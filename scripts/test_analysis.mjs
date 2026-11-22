@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
-import { summarize, correlation, opportunities } from "../analysis.js";
+import { collectPressure, summarize, correlation, opportunities } from "../analysis.js";
 
 const base = new URL("../", import.meta.url);
 const load = (path) => JSON.parse(readFileSync(new URL(path, base)));
@@ -89,3 +90,31 @@ assert.deepEqual(scores[match.id], [2, "1-6 7-6(6) 6-1 3-6 6-4"]);
 const featured = load("data/featured.json");
 assert.deepEqual(featured.match, match);
 assert.deepEqual(featured.result, scores[match.id]);
+
+// Compare the aggregate views to independently joined match ledgers, including reversed slots.
+const bucketFor = name => createHash("sha256").update(name).digest("hex").slice(0, 2);
+for (const [name, opponent] of [["Carlos Alcaraz", null], ["Carlos Alcaraz", "Novak Djokovic"], ["Novak Djokovic", "Carlos Alcaraz"]]) {
+  const matches = archive.filter(m => m.players.includes(name) && (!opponent || m.players.includes(opponent)));
+  const aggregate = collectPressure(matches, name, load("data/player-pressure/" + bucketFor(name) + ".json"));
+  const expected = [], missing = [0, 0, 0, 0];
+  const overlays = new Map();
+  for (const m of matches) {
+    const key = m.file.split("/").pop().replace(/\.json$/, ""), bucket = key.slice(0, 2);
+    if (!overlays.has(bucket)) overlays.set(bucket, load("data/pressure/" + bucket + ".json"));
+    const overlay = overlays.get(bucket)[key];
+    overlay.uncertain.forEach((n, i) => { missing[i] += n; });
+    const ledger = new Map(load(m.file).map(p => [p[0], p]));
+    for (const [n, ...holders] of overlay.rows) {
+      const p = ledger.get(n);
+      expected.push([m.id, n, m.players[p[5] - 1], p[6], p[7], holders.map(h =>
+        m.players.filter((_, i) => h & (i + 1)).sort())]);
+    }
+  }
+  assert.deepEqual(aggregate.uncertain, missing);
+  assert.deepEqual(aggregate.points.map(p => {
+    const names = [name, p.match.players.find(n => n !== name)];
+    return [p.match.id, p.number, names[p.winner - 1], p.ending, p.shots,
+      p.holders.map(h => names.filter((_, i) => h & (i + 1)).sort())];
+  }), expected);
+  console.log(name, opponent || "vs. all", matches.length, "matches,", expected.length, "distinct pressure points");
+}
