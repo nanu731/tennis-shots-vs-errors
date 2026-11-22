@@ -1,4 +1,4 @@
-# Tennis Shots & Errors
+# Rally Ledger
 
 A static NSL Analytics project for exploring rally endings by match, player, and charted rivalry. The default match is the 2023 Wimbledon men's final. Select a rally-length group to inspect individual points, or switch to Player and Head-to-head to compare game-weighted and pooled averages.
 
@@ -6,7 +6,7 @@ A static NSL Analytics project for exploring rally endings by match, player, and
 
 The separate Rally-Analysis.html review file opens directly in a modern browser and contains the complete archive. The website version loads individual point files on demand. From this directory run `python3 -m http.server 8000` and open `http://localhost:8000/`.
 
-For NSL's Astro portfolio, copy index.html, the two JavaScript files, the two CSS files, assets/, data/ and scripts/build_data.py together (preserve the scripts/ path for the source download) into public/projects/tennis-shots-and-errors/. Link that route from the project index. The site uses relative asset paths and requires no API keys. Verify the preview before publishing.
+For NSL's Astro portfolio, copy index.html, the three JavaScript files, the two CSS files, assets/, data/ and scripts/build_data.py together (preserve the scripts/ path for the source download) into public/projects/tennis-shots-and-errors/. Link that route from the project index. The site uses relative asset paths and requires no API keys. Verify the preview before publishing.
 
 ## Data and checks
 

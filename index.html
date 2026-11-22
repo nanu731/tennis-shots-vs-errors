@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tennis Shots &amp; Errors | NSL Analytics</title>
+<title>Rally Ledger · Tennis Shots &amp; Errors | NSL Analytics</title>
 <meta name="description" content="Explore winners, unforced errors and rally length across charted tennis matches, individual players and head-to-head meetings.">
 <link rel="icon" href="./assets/nsl-logo.svg"><link rel="stylesheet" href="./style.css"><link rel="stylesheet" href="./charts.css">
 </head><body>
@@ -13,8 +13,8 @@
 <main>
 <section class="intro wrap" aria-labelledby="page-title">
 <div><p class="label crumb"><a href="https://www.nslanalytics.com/projects/">Projects</a> <span aria-hidden="true">/</span> Tennis</p>
-<h1 id="page-title">Tennis shots <em>&amp; errors</em></h1>
-<p class="dek">How long does a rally last before a player hits a winner or makes an unforced error?</p></div>
+<h1 id="page-title">Rally <em>Ledger</em></h1>
+<p class="dek">Tennis shots &amp; errors, point by point. On which shot do players hit winners or make unforced errors?</p></div>
 <div class="archive" id="archive" hidden></div>
 </section>
 <nav class="wrap project-nav" aria-label="Page sections">
@@ -31,7 +31,8 @@
 <h2 id="guide-title">About the analysis</h2>
 <details><summary id="method">How the analysis works</summary>
 <h3>Counting shots</h3>
-<p>Chartists record who serves, which strokes follow and who wins the point. We count the legal serve and each successful stroke by either player. A first-serve fault adds nothing. We check the last hitter against the server and point winner before assigning a winner or an error.</p>
+<p>Chartists record who serves, which strokes follow and who wins the point. The timing chart counts the final attempt by default. Turn off “Count the final miss” to count only the legal serve and successful strokes. A first-serve fault adds nothing. We check the last hitter against the server and point winner before assigning a winner or an error.</p>
+<p>At Wimbledon in 2023, Djokovic’s winners averaged shot 5.72 and his unforced errors shot 6.06. Exclude the miss and his error average drops to 5.06. The point-by-point table always shows completed shots.</p>
 <h3>One match or several?</h3>
 <p>In Match view, each measured winner counts once in the winner average. In Player and Head-to-head, each game with a measured winner counts once. We repeat the calculation for unforced errors. A game can qualify for one average, both or neither.</p>
 <p>Say you hit one winner on shot 8 in the first game. In the next, you hit three winners, each on shot 4. Give each game equal weight and you get <strong>6 shots per winner</strong>, halfway between 8 and 4. Give each winner equal weight and you get <strong>5</strong>, the average of 8, 4, 4 and 4. Go a third game without a winner and both lengths stay the same. Your four winners now work out to 1.33 per game.</p>
@@ -39,7 +40,8 @@
 <p>We remove duplicate points and set aside matches with conflicting point records or unclear game numbers. We test serve faults, missed returns and who hit the last shot. You can check the 2023 Wimbledon men’s final in Match view. Its 334 charted points include 53 Alcaraz winners and 55 Alcaraz unforced errors.</p>
 </details>
 <details><summary id="limitations">Limitations</summary>
-<p><strong>Coverage.</strong> Volunteers choose which matches to chart. Some rivalries have missing meetings, and some charts stop before match point. Check how many matches and endings a figure covers.</p>
+<p><a href="https://www.nslanalytics.com/projects/tennis-point-phases/">Explore Tennis Point Stages</a> to see where in the exchange points are decided.</p>
+<p><strong>Coverage.</strong> Volunteers choose which matches to chart. Some rivalries have missing meetings, and some charts stop before match point. A matched result confirms the winner and final score. It cannot verify that every point was charted. Check how many matches and endings a figure covers.</p>
 <p><strong>Judgment calls.</strong> Chartists can disagree about whether an opponent forced a miss. A point with an unclear ending still counts toward the game’s total points. We need a known ending and rally length to use it in either length average.</p>
 <p><strong>Tactics.</strong> Winning most long rallies in a match gives you little reason on its own to prolong the next one. Check who served in those rallies. Across matches, consider the opponent and court surface.</p>
 </details>
@@ -47,6 +49,7 @@
 <dl>
 <dt>Winner</dt><dd>A shot that wins the point outright, such as a forehand down the line that passes the opponent untouched. We count aces separately.</dd>
 <dt>Forced and unforced errors</dt><dd>On a forced error, the chartist judges that the opponent’s shot caused the miss. On an unforced error, the player misses a ball the chartist considers playable.</dd>
+<dt>Last shot attempted</dt><dd>The shot number on which the point ended. A miss on shot five counts as the fifth attempt.</dd>
 <dt>Shots in play</dt><dd>Count the legal serve as shot one. A winner on shot five counts as five shots in play. A miss on the same attempt leaves four.</dd>
 <dt>Endings per game</dt><dd>Divide the player’s endings of one kind by all charted games, including service games, return games and tiebreaks.</dd>
 <dt>Game-average share</dt><dd>Find the percentage of points in each game that ended with the player’s winner or, for the error statistic, their unforced error. Average those percentages.</dd>
@@ -57,6 +60,7 @@
 <details><summary id="sources">Sources and code</summary>
 <p>Jeff Sackmann and the volunteers at Tennis Abstract’s Match Charting Project compiled the men’s and women’s point records. See the coverage notes for the match chartist’s name when available.</p>
 <p><a href="https://github.com/JeffSackmann/tennis_MatchChartingProject/tree/1813a1309b7ed7ebf1c7e884b32bf675d00e4edf">Source data for this version</a> · <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">Data license (CC BY-NC-SA 4.0)</a></p>
+<p>Match scores come from Jeff Sackmann’s ATP and WTA singles results in the <a href="https://github.com/Aneeshers/tennis-sackmann-archive/tree/83733587353df8a41f2fd4f516147d5aa83f5a8d">pinned results archive</a>. Scores appear for unique matches on names, tour, tournament, surface, round and date window.</p>
 <p class="guide-files"><a href="./data/provenance.json" download>Archive counts and input hashes</a> · <a href="./scripts/build_data.py" download>Point-counting code</a> · <a href="./analysis.js" download>Analysis code</a></p>
 </details>
 <a class="ta-jump" href="#explorer">Back to explorer</a>
