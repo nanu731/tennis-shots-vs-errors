@@ -1,4 +1,4 @@
-# Rally Ledger
+# Rally Tracker
 
 A static NSL Analytics project for exploring rally endings by match, player, and charted rivalry. The default match is the 2023 Wimbledon men's final. Select a rally-length group to inspect individual points, or switch to Player and Head-to-head to compare game-weighted and pooled averages.
 
